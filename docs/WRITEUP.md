@@ -85,4 +85,4 @@ Static files, no build step. Weights, training code and a retraining guide are i
 
 **Data and credits.** PetFinder.my Adoption Prediction and Pawpularity data. Demo pets: Oxford-IIIT Pet Dataset (Parkhi, Vedaldi, Zisserman, Jawahar), CC BY-SA 4.0, with invented names and stories. Built with the help of an AI coding assistant (Claude).
 
-Live site: https://double-feature-pets.pages.dev/ · Code: [link] · Video: [link]
+Live site: https://double-feature-pets.pages.dev/ · Code: https://github.com/nelane2/double-feature · Video: [link]
