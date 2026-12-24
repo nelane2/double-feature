@@ -1,0 +1,32 @@
+{
+ "ginger": {
+  "name": "Ginger",
+  "species": "cat",
+  "cutBottom": false
+ },
+ "arang": {
+  "name": "Arang",
+  "species": "cat",
+  "cutBottom": true
+ },
+ "samoyed": {
+  "name": "Bulan",
+  "species": "dog",
+  "cutBottom": false
+ },
+ "boxer": {
+  "name": "Rocky",
+  "species": "dog",
+  "cutBottom": false
+ },
+ "mau": {
+  "name": "Belang",
+  "species": "cat",
+  "cutBottom": false
+ },
+ "longname": {
+  "name": "Tun Fluffington",
+  "species": "dog",
+  "cutBottom": false
+ }
+}

@@ -1,0 +1,4 @@
+# Holds 18 small PetFinder.my example photos: it belongs on Kaggle only. notebook/build.py makes it again.
+notebook/double-feature.ipynb
+node_modules/
+__pycache__/

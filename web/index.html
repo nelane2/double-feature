@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Double Feature: your pet’s movie trailer helps a rescue</title>
+    <meta
+      name="description"
+      content="Drop in a pet photo and get a movie trailer in seconds, co-starring a rescue animal. Most of your ticket goes to vet bills."
+    />
+    <!-- share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Double Feature" />
+    <meta property="og:title" content="Your pet gets a movie trailer" />
+    <meta property="og:description" content="Your ticket helps pay a rescue’s vet bill. Demo: payments and rescue profiles are made up." />
+    <meta property="og:image" content="img/card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /share -->
+    <meta name="theme-color" content="#a3122f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a3122f'/%3E%3Cg fill='%23ffd35c'%3E%3Cellipse cx='16' cy='21' rx='7' ry='5.5'/%3E%3Ccircle cx='7.500' cy='14' r='3'/%3E%3Ccircle cx='13' cy='9' r='3'/%3E%3Ccircle cx='19.500' cy='9' r='3'/%3E%3Ccircle cx='25' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="logo" href="#/">Double Feature</a>
+      <nav aria-label="Main">
+        <a href="#/">Studio</a><a href="#/showing">Now showing</a><a href="#/rescuers">For rescuers</a><a href="#/sponsors">For sponsors</a
+        ><a href="#/how">Behind the scenes</a>
+      </nav>
+      <button class="lang" id="lang" lang="ms" data-en>Bahasa Melayu</button>
+    </header>
+    <p class="demo">
+      Demo: payments, sponsors and rescue profiles are made up. No real money moves.<span id="nosave" hidden>
+        Your browser is not saving this demo, so it will be gone after a reload.</span
+      >
+    </p>
+    <main id="main" tabindex="-1">
+      <section id="p-studio" class="page studio">
+        <div class="intro">
+          <h1>Your pet gets a movie trailer. Your ticket helps pay a rescue’s vet bill.</h1>
+          <div class="row photo">
+            <label class="btn big" id="drop"
+              ><input id="file" type="file" accept="image/*" /><span id="filetext">Choose your pet’s photo</span></label
+            >
+            <div class="or">or try <span id="samples" class="samples"></span></div>
+          </div>
+          <p id="status" class="status" role="status">Best is one pet with the whole head and body in view. Your photo stays on this device.</p>
+          <div id="mbar" class="mbar" hidden><progress max="1" value="0" aria-label="Loading the photo model"></progress><span></span></div>
+        </div>
+        <div class="theatre">
+          <div class="arch">
+            <div class="valance" aria-hidden="true"></div>
+            <div class="screen">
+              <canvas id="screen" width="540" height="960" role="img" aria-label="Trailer preview" aria-describedby="story"></canvas
+              ><i class="curtain l" aria-hidden="true"></i><i class="curtain r" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" class="btn small" disabled>Play</button><button id="sound" class="btn small" disabled>Turn sound on</button
+            ><input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Position in trailer" />
+          </div>
+          <p id="story" class="sr" data-en></p>
+        </div>
+        <div class="controls">
+          <div class="row two">
+            <label for="petname">Pet’s name<input id="petname" maxlength="20" autocomplete="off" spellcheck="false" /></label>
+            <label for="quirk"
+              >Known for<select id="quirk">
+                <option value="hungry">Always being hungry</option>
+                <option value="zoomies">3 a.m. zoomies</option>
+                <option value="naps">Champion naps</option>
+                <option value="vacuum">Hating the vacuum</option>
+                <option value="thief">Stealing socks</option>
+              </select></label
+            >
+          </div>
+          <fieldset class="genres">
+            <legend>Movie</legend>
+            <div id="genres"></div>
+          </fieldset>
+          <div class="costar" id="costar">
+            <img alt="" width="76" height="76" />
+            <div aria-live="polite">
+              <b></b>
+              <p id="coneed"></p>
+              <p id="cowhy"></p>
+            </div>
+            <div class="acts"><button class="btn small ghost" id="recast">Recast</button><button class="btn small ghost" id="meet">Meet</button></div>
+          </div>
+          <div class="row cta">
+            <button class="btn gold big" id="buy" disabled>Get it in HD for RM&nbsp;9.90</button
+            ><button class="btn ghost" id="free" disabled>Save the free version</button
+            ><button class="btn ghost" id="again" hidden>Buy another ticket</button>
+          </div>
+          <div class="row more">
+            <button class="btn small ghost" id="poster" hidden>Save the poster of this movie</button
+            ><button class="btn small ghost" id="last" hidden>Open your last trailer</button>
+          </div>
+          <p class="fine" id="split"></p>
+        </div>
+      </section>
+
+      <section id="p-showing" class="page" hidden>
+        <div class="band blue">
+          <h1>Now showing</h1>
+          <p class="lead">These animals need help with a vet bill. The studio casts the first in line, and you can also pick your own co-star.</p>
+          <section id="films" hidden>
+            <h2>Your films</h2>
+            <p>The animals you starred with. Come back to see how their bills are doing.</p>
+            <ul id="reel" class="reel"></ul>
+          </section>
+          <h2>The vet bills</h2>
+          <div id="wall" class="wall"></div>
+        </div>
+        <div class="band white">
+          <h2>Box office</h2>
+          <p>Every payment to a vet bill is listed: who it helped and which ticket or sponsor it came from.</p>
+          <div id="totals" class="totals"></div>
+          <div class="scroll">
+            <table id="ledger">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>From</th>
+                  <th>For</th>
+                  <th class="n">Amount</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button class="btn small" id="more">Show more</button>
+        </div>
+      </section>
+
+      <section id="p-rescuers" class="page" hidden>
+        <div class="band blue">
+          <h1>Cast your rescue</h1>
+          <p class="lead">A photo and a vet bill. We make the poster, pet owners bring the audience, and the clinic gets paid.</p>
+          <div class="split">
+            <form id="rform" class="form" novalidate>
+              <label class="btn" id="rdrop"><input id="rfile" type="file" accept="image/*" multiple /><span>Choose photos of the animal</span></label>
+              <p class="status">Or <button type="button" class="link" id="rsample">fill in an example</button>.</p>
+              <p id="rerr" class="err" role="alert"></p>
+              <p id="rstatus" class="status" role="status"></p>
+              <fieldset id="rpick" class="pick" hidden></fieldset>
+              <p id="rlooks" class="fine"></p>
+              <div id="rbar" class="mbar" hidden><progress max="1" value="0" aria-label="Loading the photo model"></progress><span></span></div>
+              <div class="row two">
+                <label for="rname">Name<input id="rname" maxlength="20" required /></label
+                ><label for="rage">Age in months<input id="rage" type="number" min="0" max="240" step="1" value="12" required /></label>
+              </div>
+              <div class="row two">
+                <label for="rtype"
+                  >Animal<select id="rtype">
+                    <option>Cat</option>
+                    <option>Dog</option>
+                  </select></label
+                ><label for="rsex"
+                  >Sex<select id="rsex">
+                    <option>Female</option>
+                    <option>Male</option>
+                  </select></label
+                >
+              </div>
+              <div class="row two">
+                <label for="rsize"
+                  >Adult size<select id="rsize">
+                    <option>Small</option>
+                    <option selected>Medium</option>
+                    <option>Large</option>
+                    <option>Extra Large</option>
+                  </select></label
+                ><label for="rfur"
+                  >Fur<select id="rfur">
+                    <option>Short</option>
+                    <option>Medium</option>
+                    <option>Long</option>
+                  </select></label
+                >
+              </div>
+              <div class="row two">
+                <label for="rbreed"
+                  >Breed<select id="rbreed">
+                    <option value="1">Mixed or village</option>
+                    <option value="0">Pedigree</option>
+                  </select></label
+                ><label for="rcolor"
+                  >Main colour<select id="rcolor">
+                    <option>Black</option>
+                    <option>Brown</option>
+                    <option>Cream</option>
+                    <option>Golden</option>
+                    <option>Gray</option>
+                    <option>White</option>
+                    <option>Yellow</option>
+                  </select></label
+                ><label for="rhealth"
+                  >Health<select id="rhealth">
+                    <option value="Healthy">Healthy</option>
+                    <option value="Minor Injury">Minor injury</option>
+                    <option value="Serious Injury">Serious injury</option>
+                  </select></label
+                >
+              </div>
+              <div class="row two">
+                <label for="rvac"
+                  >Vaccinated<select id="rvac">
+                    <option>Yes</option>
+                    <option selected>No</option>
+                    <option>Not Sure</option>
+                  </select></label
+                ><label for="rster"
+                  >Neutered<select id="rster">
+                    <option>Yes</option>
+                    <option selected>No</option>
+                    <option>Not Sure</option>
+                  </select></label
+                >
+              </div>
+              <div class="row two">
+                <label for="rneed">What the bill is for<input id="rneed" maxlength="40" placeholder="neutering" required /></label
+                ><label for="rbill"
+                  >Bill in RM (20 to 5,000)<input id="rbill" type="number" min="20" max="5000" step="0.01" placeholder="180" required
+                /></label>
+              </div>
+              <div class="row two">
+                <label for="rclinic">Clinic<input id="rclinic" maxlength="40" placeholder="Klinik Haiwan Seri" required /></label
+                ><label for="rinv">Invoice number<input id="rinv" maxlength="24" placeholder="INV-2041" required /></label>
+              </div>
+              <label for="rstory"
+                >One line about them<input id="rstory" maxlength="110" placeholder="Shy for ten minutes, then your shadow for life."
+              /></label>
+              <button class="btn big">Send for review</button>
+            </form>
+            <aside class="preview">
+              <p id="rwho"></p>
+              <canvas id="rposter" width="540" height="960" role="img" aria-label="Poster preview"></canvas>
+            </aside>
+          </div>
+          <h2>If it cannot wait</h2>
+          <p>
+            Trailers bring money slowly, so do not wait for them in an emergency. Take the animal to a clinic and ask for help from the PetFinder.my
+            medical fund first. A reviewer can mark the bill as urgent. It then goes first in line for 14 days.
+          </p>
+          <h2>Before money moves</h2>
+          <ol class="steps">
+            <li><b>A person checks the listing.</b> They call the clinic to confirm the animal and the invoice.</li>
+            <li><b>The photo is compared with every listing.</b> A reused photo, even mirrored or cropped, is flagged for the reviewer.</li>
+            <li>
+              <b>The clinic is paid, not the lister.</b> That removes the easiest fraud. A dishonest clinic is still possible, so clinics are checked
+              too.
+            </li>
+          </ol>
+          <div id="review">
+            <p id="rmsg" role="status" tabindex="-1"></p>
+            <h3 id="rtitle" hidden>Waiting for review</h3>
+            <div id="rlist"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="p-sponsors" class="page" hidden>
+        <div class="band blue">
+          <h1>Give the opening gift</h1>
+          <p class="lead">
+            You put RM&nbsp;50 on a vet bill that has no sponsor yet. Every free trailer with that animal ends with your name, and you get a poster
+            for your counter so customers can star with it too.
+          </p>
+          <div class="split">
+            <form id="sform" class="form">
+              <fieldset>
+                <legend>How many animals</legend>
+                <div class="packs" id="packs"></div>
+              </fieldset>
+              <label for="sname">Business name<input id="sname" maxlength="22" value="Kedai Paw" required /></label
+              ><label for="sline">One short line<input id="sline" maxlength="42" value="Grooming in Petaling Jaya" /></label>
+              <label class="check" for="smonthly"><input id="smonthly" type="checkbox" /><span>Repeat every month until I stop</span></label>
+              <p class="fine">In this demo the monthly choice is only stored. Nothing repeats.</p>
+              <fieldset>
+                <legend>Card colour</legend>
+                <div id="scolors" class="swatches"></div>
+              </fieldset>
+              <p id="snote" class="fine"></p>
+              <button class="btn big" id="sgo">Simulate the gift</button>
+              <p id="sdone" role="status" class="status"></p>
+              <div id="scounter" class="row"></div>
+            </form>
+            <aside class="preview">
+              <p>The last two seconds of the free trailer</p>
+              <canvas id="sposter" width="540" height="960" role="img" aria-label="Sponsor card preview"></canvas>
+            </aside>
+          </div>
+          <h2>Why an opening gift, and not a payment per view</h2>
+          <div class="cols">
+            <p>
+              In a field test with 22,512 opera-goers in Munich, naming a donor who had already given raised the average gift from €74 to €132.
+              Offering to match each gift one to one raised it to €92.
+              <a href="https://www.povertyactionlab.org/print/pdf/node/1599">Huck and Rasul, 2011</a>. Opera-goers are not pet owners, so we treat
+              this as a reason to test, not a promise.
+            </p>
+            <p>
+              It also removes the reason to cheat. No money moves when a trailer is watched, shared or remade, so a bot that makes a million trailers
+              earns nobody a single sen. Fake trailers could still move an animal down the line, so only one free trailer per visitor and day counts,
+              and we <a href="#/how">tested what a bot can win</a>. A person also checks every business name before it is shown.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="p-how" class="page" hidden>
+        <div class="band blue">
+          <h1>Behind the scenes</h1>
+          <p class="lead">What the models do, how well they do it, and what we do not know yet.</p>
+          <ul class="brief" id="brief"></ul>
+          <h2>How it would run on PetFinder.my</h2>
+          <ol class="steps">
+            <li>
+              <b>One button on each listing page:</b> “Put your pet in a movie”. Our rule picks the co-star, not the page the visitor came from. Each
+              shared trailer brings its own link back.
+            </li>
+            <li>
+              <b>Money goes into the medical fund PetFinder.my already runs,</b> marked for one animal, and is released to the clinic against its
+              invoice.
+            </li>
+            <li>
+              <b>Work for the team:</b> about 10 minutes to review each listing and call the clinic (our guess). Trailers need no staff and no server.
+            </li>
+          </ol>
+          <h2>What the trailers could raise</h2>
+          <div class="calc">
+            <div class="form">
+              <label for="cbuy"
+                >Trailers that end in a ticket: <output id="cbuyo"></output><input id="cbuy" type="range" min="2" max="40" value="14" /></label
+              ><label for="cspon"
+                >RM&nbsp;50 gifts from shops a month: <output id="cspono"></output><input id="cspon" type="range" min="0" max="40" value="2" /></label
+              ><label for="cbig"
+                >Buyers who pay RM&nbsp;25: <output id="cbigo"></output><input id="cbig" type="range" min="0" max="50" value="0" step="5" /></label
+              ><label for="cback"
+                >Shared trailers that bring a new one: <output id="cbacko"></output
+                ><input id="cback" type="range" min="0" max="50" value="0" step="5" /></label
+              ><label for="cusers"
+                >Trailers a month: <output id="cuserso"></output><input id="cusers" type="range" min="0" max="5" value="0" step="1"
+              /></label>
+            </div>
+            <div id="cout" class="cout"></div>
+          </div>
+          <h3>The same shares at three sizes</h3>
+          <div id="scales" class="scroll" tabindex="0" role="region" aria-label="The same shares at three sizes"></div>
+          <p>
+            Where would 50,000 trailers a month come from? PetFinder.my had
+            <a href="https://says.com/my/lifestyle/meet-the-it-whizz-who-built-malaysias-leading-pet-adoption-portal"
+              >more than 22,000 pets up for adoption</a
+            >
+            when SAYS wrote about it, so that is about two trailers for each listing. We found no public visitor numbers, so only a trial can tell if
+            that is realistic.
+          </p>
+          <p class="fine">
+            The number of gifts is a guess, so slide it to 0 to see tickets alone. RM&nbsp;25 tickets and trailers that bring new ones start at 0,
+            because we have no data for them. Staff time assumes one new listing for each RM&nbsp;150 raised, 10 minutes each, at RM&nbsp;20 an hour.
+            Refunds, support and bookkeeping are not counted. “Left over” is the money to run PetFinder.my minus hosting and staff time. We found no
+            benchmark for selling a pet video to help an animal. The closest figures are app installs that turn into a purchase within 35 days: 0.7%
+            in India and Southeast Asia, 2.0% overall. We start about halfway, at 1.4%, and only real visitors can tell. Sources:
+            <a href="https://www.revenuecat.com/state-of-subscription-apps-2026/">RevenueCat, 2026</a>, QR fee 1.5%
+            <a href="https://main.billplz.com/pricing">Billplz</a>. Hosting: static files are free on Cloudflare Pages; $5 a month covers the shared
+            ledger if it outgrows the free plan.
+          </p>
+        </div>
+        <div class="band white">
+          <h2>Who gets the second lead</h2>
+          <p>If visitors pick, the cutest animals win and the rest wait. So the studio casts by a rule:</p>
+          <ul class="steps">
+            <li>chance of a long wait for a home,</li>
+            <li>times how well this animal’s trailers sell, softened by a square root,</li>
+            <li>divided by the money still needed.</li>
+          </ul>
+          <p>
+            The sales rate starts at the average and is learned from real trailers, with some luck, so new animals get a try. Most trailers go to the
+            first in line until that bill is paid.
+          </p>
+          <p>
+            We compared rules in a simulated year: 400 runs at launch size, 60 for a busy site. “Long waiters” are animals that really were still
+            listed after 100 days in past PetFinder.my data. The rule does not know who they are; it only sees the model’s estimate. How strongly
+            looks drive sales is our assumption, not a measurement. We chose the details of our rule on other simulated runs than the ones shown here.
+          </p>
+          <h3>Launch: 1,000 trailers a month</h3>
+          <div id="rules2" class="scroll" tabindex="0" role="region" aria-label="Launch: 1,000 trailers a month"></div>
+          <p class="fine" id="rules2note"></p>
+          <h3>Animals with plain photos wait longer</h3>
+          <p id="looksnote"></p>
+          <div id="fifths" class="bars"></div>
+          <p>
+            The simulation uses these same listings. Our photo score sees only part of what people see, so the real link may be stronger. Days a long
+            waiter’s bill stays open, if the link is absent, as measured, or stronger:
+          </p>
+          <div id="looks" class="scroll" tabindex="0" role="region" aria-label="Animals with plain photos wait longer"></div>
+          <details>
+            <summary>Busy site: 1,500 trailers a day</summary>
+            <div id="rules" class="scroll" tabindex="0" role="region" aria-label="Busy site: 1,500 trailers a day"></div>
+            <p class="fine" id="rulesfull"></p>
+          </details>
+          <details>
+            <summary>What if visitors choose the animal themselves?</summary>
+            <p>Links from friends, shop posters and the “Star with” button do that. Days are for long waiters.</p>
+            <div id="mix" class="scroll" tabindex="0" role="region" aria-label="What if visitors choose the animal themselves?"></div>
+          </details>
+          <h3>What a bot can win</h3>
+          <p>
+            Someone could film thousands of trailers without buying, so that every rival looks unpopular. We simulated it at launch size. Days until
+            the cheater’s own bill is paid, or until the year ends:
+          </p>
+          <div id="bots" class="scroll" tabindex="0" role="region" aria-label="What a bot can win"></div>
+          <p id="botsnote"></p>
+          <ul class="limits">
+            <li>Money moves only when someone pays. Views, shares and remakes earn nothing.</li>
+            <li>Only one free trailer per visitor and day counts. This demo checks it in the browser; a launch must check it on the server.</li>
+            <li>An animal’s sales rate never counts as less than half the average. That is the limit in the table.</li>
+            <li>A photo already used in another listing is flagged, and “not sure” answers never raise an animal’s place.</li>
+            <li>A person checks every bill with the clinic before the listing opens.</li>
+          </ul>
+          <h3>What this means</h3>
+          <ul class="limits" id="rulesnote"></ul>
+        </div>
+        <div class="band blue">
+          <h2>Two small networks look at your photo</h2>
+          <p>
+            The first cuts out the pet, checks that there is a cat or dog, and makes a fingerprint that catches reused photos in rescue listings. The
+            second finds the head, so the movies can keep it in view. Both run in your browser, so a trailer costs us nothing to make.
+          </p>
+          <div id="petcut" class="totals"></div>
+          <p class="fine">
+            The outline score leaves out the thin border the annotators left undecided. We watched it while tuning the last step, which repairs
+            collars; that step adds less than half a point.
+          </p>
+          <h3>Which photo will get the most looks</h3>
+          <p>
+            The first network also scores the whole photo from 0 to 100, learned from page views on PetFinder.my. Rescuers can compare up to six
+            photos of one animal. The score never changes an animal’s place in line.
+          </p>
+          <div id="appeal" class="totals"></div>
+          <p class="fine" id="appealnote"></p>
+          <h3>Reused photos it catches, compared with a standard image hash</h3>
+          <div id="dup" class="bars"></div>
+          <p class="fine" id="dupnote"></p>
+        </div>
+        <div class="band white">
+          <h2>Chance of a long wait</h2>
+          <p id="waitnote"></p>
+          <div id="cal" class="cal" aria-hidden="true"></div>
+          <details>
+            <summary>Show the numbers</summary>
+            <div id="calt" class="scroll" tabindex="0" role="region" aria-label="Predicted and actual share of long waits"></div>
+          </details>
+          <h2>What this version cannot do</h2>
+          <ul class="limits">
+            <li>It knows cats and dogs only. Rabbits, toys and people were not tested as “no pet” photos.</li>
+            <li>
+              The cut-out can miss thin tails and whiskers, include a hand that holds the pet, or lose the part a hand covers. Your cut-out appears
+              next to the samples, so look before you pay.
+            </li>
+            <li>
+              It is too slow for emergencies. A reviewer can put an urgent bill first in line for 14 days, but the simulation above has no urgent
+              cases.
+            </li>
+            <li>We have not tried it on a real phone, or in Safari or Firefox. An older phone may film slowly.</li>
+            <li>The box office lives in this browser. A real launch needs a shared ledger on a server.</li>
+            <li>The effect of the opening gift, the ticket price and the share of buyers all need a real test in Malaysia.</li>
+            <li>
+              We measured the cut-out on one public photo collection. On PetFinder.my photos we could only check that it finds the animal, not how
+              clean the edge is.
+            </li>
+            <li>The usual price ranges a reviewer sees are our own rough guide, not clinic data.</li>
+            <li>The Malay text was written with AI help. No native speaker has checked it yet.</li>
+          </ul>
+          <h2>Credits</h2>
+          <p class="fine">
+            Demo animals (all from photos the networks never saw in training) and training photos:
+            <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet Dataset</a>, Parkhi, Vedaldi, Zisserman and Jawahar, CC BY-SA 4.0,
+            cut out and given invented names and stories. Long-wait model, photo score and simulation: data from PetFinder.my (Adoption Prediction and
+            Pawpularity, on Kaggle). None of its photos or listings are on this site. Neutering prices follow the
+            <a href="https://www.spca.org.my/what-we-do/spay-neuter/">SPCA Selangor clinic</a> list; other bills are examples. Fonts: Limelight,
+            Instrument Sans, Bangers, Michroma, Special Elite, Lobster (SIL OFL). Runtime: ONNX Runtime Web (MIT), qrcode-generator (MIT). Music is
+            synthesised in your browser.
+          </p>
+          <button class="btn small" id="reset">Reset the demo</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dlg" aria-labelledby="dlgh">
+      <button class="x" id="dlgx" aria-label="Close">Close</button>
+      <div id="dlgb"></div>
+      <div id="dlgf"></div>
+    </dialog>
+    <noscript><p class="demo">Double Feature films the trailer in your browser, so it needs JavaScript.</p></noscript>
+    <script
+      type="module"
+      src="js/app.js"
+      onerror="document.getElementById('status').textContent = 'The studio did not load completely. Check your connection, then reload the page.'"
+    ></script>
+  </body>
+</html>

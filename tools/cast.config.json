@@ -1,0 +1,491 @@
+{
+ "version": "2026-12-24h",
+ "sponsors": [
+  {
+   "id": "kedai",
+   "name": "Kedai Bulu",
+   "line": "Pet food and grooming",
+   "bg": "#cfe8f2",
+   "ink": "#12303c"
+  },
+  {
+   "id": "klinik",
+   "name": "Klinik Ekor",
+   "line": "Open late for worried humans",
+   "bg": "#ffe08a",
+   "ink": "#3a1420"
+  }
+ ],
+ "animals": [
+  {
+   "id": "arang",
+   "photo": "Bombay_4",
+   "violet": true,
+   "name": "Arang",
+   "species": "cat",
+   "need": "neutering",
+   "bill": 12000,
+   "days": 41,
+   "profile": {
+    "Type": "Cat",
+    "Gender": "Male",
+    "Color1": "Black",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 26
+   },
+   "story": "Lived behind a car workshop. Greets every visitor, then steals their chair.",
+   "history": [
+    [
+     "gift",
+     5000,
+     300,
+     "kedai"
+    ],
+    [
+     "ticket",
+     875,
+     70
+    ],
+    [
+     "ticket",
+     875,
+     31
+    ]
+   ],
+   "made": 190
+  },
+  {
+   "id": "santan",
+   "photo": "american_pit_bull_terrier_63",
+   "name": "Santan",
+   "species": "dog",
+   "need": "neutering",
+   "bill": 18000,
+   "days": 63,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Female",
+    "Color1": "White",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 38
+   },
+   "story": "Village dog, professional sunbather. Walks nicely until she smells satay.",
+   "history": [
+    [
+     "ticket",
+     875,
+     200
+    ],
+    [
+     "ticket",
+     875,
+     160
+    ],
+    [
+     "ticket",
+     875,
+     90
+    ],
+    [
+     "ticket",
+     875,
+     12
+    ]
+   ],
+   "made": 310
+  },
+  {
+   "id": "kopi",
+   "photo": "boxer_48",
+   "name": "Kopi",
+   "species": "dog",
+   "need": "tick fever tests and medicine",
+   "bill": 36000,
+   "days": 88,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Male",
+    "Color1": "Brown",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "Yes",
+    "Health": "Minor Injury",
+    "Mixed": 1,
+    "Age": 48
+   },
+   "story": "Shy for ten minutes, then your shadow for life.",
+   "history": [
+    [
+     "gift",
+     5000,
+     600,
+     "klinik"
+    ],
+    [
+     "ticket",
+     875,
+     300
+    ],
+    [
+     "ticket",
+     875,
+     210
+    ],
+    [
+     "ticket",
+     875,
+     140
+    ],
+    [
+     "ticket",
+     875,
+     75
+    ],
+    [
+     "ticket",
+     875,
+     20
+    ]
+   ],
+   "made": 420
+  },
+  {
+   "id": "milo",
+   "photo": "staffordshire_bull_terrier_27",
+   "name": "Milo",
+   "species": "dog",
+   "need": "puppy vaccinations",
+   "bill": 16500,
+   "days": 9,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Male",
+    "Color1": "Brown",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "No",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 3
+   },
+   "story": "Found in a drain with a tennis ball. Kept the tennis ball.",
+   "history": [
+    [
+     "ticket",
+     875,
+     50
+    ],
+    [
+     "ticket",
+     875,
+     8
+    ]
+   ],
+   "made": 95
+  },
+  {
+   "id": "kerepek",
+   "photo": "havanese_92",
+   "name": "Kerepek",
+   "species": "dog",
+   "need": "skin treatment",
+   "bill": 28000,
+   "days": 52,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Female",
+    "Color1": "Cream",
+    "MaturitySize": "Medium",
+    "FurLength": "Long",
+    "Vaccinated": "Yes",
+    "Sterilized": "Yes",
+    "Health": "Minor Injury",
+    "Mixed": 1,
+    "Age": 60
+   },
+   "story": "Hair by monsoon. Personality by golden hour.",
+   "history": [
+    [
+     "ticket",
+     875,
+     240
+    ],
+    [
+     "ticket",
+     875,
+     100
+    ],
+    [
+     "ticket",
+     875,
+     40
+    ]
+   ],
+   "made": 260
+  },
+  {
+   "id": "belang",
+   "photo": "Egyptian_Mau_74",
+   "name": "Belang",
+   "species": "cat",
+   "need": "neutering",
+   "bill": 12000,
+   "days": 17,
+   "profile": {
+    "Type": "Cat",
+    "Gender": "Female",
+    "Color1": "Gray",
+    "MaturitySize": "Small",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 10
+   },
+   "story": "Can open one kind of door. We are not telling you which.",
+   "history": [
+    [
+     "ticket",
+     875,
+     120
+    ],
+    [
+     "ticket",
+     875,
+     66
+    ],
+    [
+     "ticket",
+     875,
+     28
+    ]
+   ],
+   "made": 150
+  },
+  {
+   "id": "oyen",
+   "photo": "Abyssinian_44",
+   "name": "Oyen",
+   "species": "cat",
+   "need": "dental surgery",
+   "bill": 38000,
+   "days": 34,
+   "profile": {
+    "Type": "Cat",
+    "Gender": "Male",
+    "Color1": "Golden",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "Yes",
+    "Health": "Minor Injury",
+    "Mixed": 1,
+    "Age": 72
+   },
+   "story": "Orange. That explains most of it. Three bad teeth explain the rest.",
+   "history": [
+    [
+     "gift",
+     5000,
+     260,
+     "kedai"
+    ],
+    [
+     "ticket",
+     875,
+     190
+    ],
+    [
+     "ticket",
+     875,
+     130
+    ],
+    [
+     "ticket",
+     875,
+     55
+    ]
+   ],
+   "made": 240
+  },
+  {
+   "id": "kelabu",
+   "photo": "British_Shorthair_269",
+   "name": "Kelabu",
+   "species": "cat",
+   "need": "vaccination and check-up",
+   "bill": 15000,
+   "days": 23,
+   "profile": {
+    "Type": "Cat",
+    "Gender": "Female",
+    "Color1": "Gray",
+    "MaturitySize": "Small",
+    "FurLength": "Short",
+    "Vaccinated": "No",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 14
+   },
+   "story": "Patrols the garden every evening. No incidents so far.",
+   "history": [
+    [
+     "ticket",
+     875,
+     88
+    ],
+    [
+     "ticket",
+     875,
+     15
+    ]
+   ],
+   "made": 170
+  },
+  {
+   "id": "tompok",
+   "photo": "beagle_80",
+   "name": "Tompok",
+   "species": "dog",
+   "need": "neutering",
+   "bill": 18000,
+   "days": 71,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Male",
+    "Color1": "Brown",
+    "MaturitySize": "Medium",
+    "FurLength": "Short",
+    "Vaccinated": "Yes",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 54
+   },
+   "story": "Tilts his head at every word you say. Understands four of them.",
+   "history": [
+    [
+     "gift",
+     5000,
+     420,
+     "klinik"
+    ],
+    [
+     "ticket",
+     875,
+     180
+    ],
+    [
+     "ticket",
+     875,
+     97
+    ],
+    [
+     "ticket",
+     875,
+     33
+    ]
+   ],
+   "made": 280
+  },
+  {
+   "id": "dodol",
+   "photo": "newfoundland_69",
+   "name": "Dodol",
+   "species": "dog",
+   "need": "neutering",
+   "bill": 18000,
+   "days": 6,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Female",
+    "Color1": "Black",
+    "MaturitySize": "Large",
+    "FurLength": "Long",
+    "Vaccinated": "Yes",
+    "Sterilized": "No",
+    "Health": "Healthy",
+    "Mixed": 1,
+    "Age": 30
+   },
+   "story": "Mostly fluff. Sticky when wet, hence the name.",
+   "history": [
+    [
+     "ticket",
+     875,
+     44
+    ]
+   ],
+   "made": 40
+  },
+  {
+   "id": "susu",
+   "photo": "scottish_terrier_85",
+   "name": "Susu",
+   "species": "dog",
+   "need": "eye treatment",
+   "bill": 24000,
+   "days": 29,
+   "profile": {
+    "Type": "Dog",
+    "Gender": "Female",
+    "Color1": "White",
+    "MaturitySize": "Small",
+    "FurLength": "Medium",
+    "Vaccinated": "Yes",
+    "Sterilized": "Yes",
+    "Health": "Minor Injury",
+    "Mixed": 1,
+    "Age": 84
+   },
+   "story": "Senior lady. One cloudy eye, two very good ears.",
+   "history": [
+    [
+     "ticket",
+     875,
+     150
+    ],
+    [
+     "ticket",
+     875,
+     62
+    ]
+   ],
+   "made": 175
+  }
+ ],
+ "stars": [
+  {
+   "id": "ginger",
+   "photo": "Bengal_85",
+   "name": "Ginger",
+   "species": "cat"
+  },
+  {
+   "id": "bulan",
+   "photo": "samoyed_94",
+   "name": "Bulan",
+   "species": "dog"
+  },
+  {
+   "id": "rocky",
+   "photo": "boxer_27",
+   "name": "Rocky",
+   "species": "dog"
+  }
+ ]
+}
