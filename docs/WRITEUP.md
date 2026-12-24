@@ -69,7 +69,7 @@ If the shared ledger outgrows the free plan, hosting costs RM 21 a month, and th
 
 ## Validation in the notebook
 
-[Notebook] runs from top to bottom: baselines, validation by rescuer, calibration, error analysis, the casting simulation with its assumptions varied, the bot attack (fewer runs than on the site, so numbers differ by a few days), and a check that the site's model files match the ones trained there.
+The Kaggle notebook runs from top to bottom: baselines, validation by rescuer, calibration, error analysis, the casting simulation with its assumptions varied, the bot attack (fewer runs than on the site, so numbers differ by a few days), and a check that the site's long-wait model matches the one trained there.
 
 ## Limits
 
@@ -85,4 +85,4 @@ Static files, no build step. Weights, training code and a retraining guide are i
 
 **Data and credits.** PetFinder.my Adoption Prediction and Pawpularity data. Demo pets: Oxford-IIIT Pet Dataset (Parkhi, Vedaldi, Zisserman, Jawahar), CC BY-SA 4.0, with invented names and stories. Built with the help of an AI coding assistant (Claude).
 
-Live site: https://double-feature-pets.pages.dev/ · Code: https://github.com/nelane2/double-feature · Video: [link]
+Live site: https://double-feature-pets.pages.dev/ · Code: https://github.com/nelane2/double-feature · Video: https://youtu.be/dc2VVMhGiLw

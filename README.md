@@ -68,7 +68,8 @@ Everything runs in the visitor's browser: photo models, casting, drawing, music 
 | `models/` | Weights to keep training: PetCut and HeadNet (PyTorch), the wait model (LightGBM). See `docs/MODELS.md` |
 | `notebook/` | The script that writes and runs the Kaggle notebook. The notebook itself is on Kaggle only, because it shows example photos |
 | `docs/WRITEUP.md`, `docs/PLAN.en.md` | Text of the entry; plan |
-| `tools/record_demo.mjs`, `gallery.mjs` | Make the demo video, and the cover and pictures for the entry, from the running site |
+| `tools/film/` | The contest film, drawn frame by frame with the site's own engine and models and cut to the beat. The song and the effects are licensed from Epidemic Sound and are not in this repository |
+| `tools/gallery.mjs` | The cover and pictures for the entry, from the running site |
 | `ml/build_site.py` | Copies every measured number to the site |
 | `tests/unit.test.mjs` | Money, casting and model parity: `node --test tests/unit.test.mjs` |
 | `tests/e2e.mjs` | The whole site in Edge: `node tests/e2e.mjs` |
